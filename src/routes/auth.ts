@@ -1,18 +1,31 @@
 import express from 'express';
+import rateLimit from 'express-rate-limit';
+import { 
+  login, 
+  logout, 
+  getProfile, 
+  updateProfile, 
+  changePassword, 
+  forgotPassword, 
+  resetPassword 
+} from '../controllers/authController';
+import { authenticateToken, authRateLimit } from '../middleware/auth';
 
 const router = express.Router();
 
-// TODO: Implement authentication routes
-router.post('/login', (req, res) => {
-  res.status(501).json({ message: 'Authentication not implemented yet' });
-});
+// Apply rate limiting to auth routes
+router.use(rateLimit(authRateLimit));
 
-router.post('/register', (req, res) => {
-  res.status(501).json({ message: 'Registration not implemented yet' });
-});
+// Public routes
+router.post('/login', login);
+router.post('/forgot-password', forgotPassword);
+router.post('/reset-password', resetPassword);
 
-router.post('/logout', (req, res) => {
-  res.status(501).json({ message: 'Logout not implemented yet' });
-});
+// Protected routes - apply authentication middleware to all routes below
+router.use(authenticateToken);
+router.post('/logout', logout);
+router.get('/profile', getProfile);
+router.put('/profile', updateProfile);
+router.put('/change-password', changePassword);
 
 export default router; 

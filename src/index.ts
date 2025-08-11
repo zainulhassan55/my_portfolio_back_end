@@ -13,6 +13,7 @@ import projectRoutes from './routes/projects';
 import contactRoutes from './routes/contact';
 import blogRoutes from './routes/blog';
 import adminRoutes from './routes/admin';
+import fileRoutes from './routes/files';
 
 // Import middleware
 import { errorHandler } from './middleware/errorHandler';
@@ -68,6 +69,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/blog', blogRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/files', fileRoutes);
 
 // Error handling middleware
 app.use(notFound);
